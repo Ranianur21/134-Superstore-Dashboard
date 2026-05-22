@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Superstore Dashboard</title>
+
+  <link rel="stylesheet" href="style.css"/>
+
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <header class="hero">
+
+    <p class="hero-label">
+      SUPERSTORE STORYTELLING DASHBOARD
+    </p>
+
+    <h1>
+      Furniture Menjadi <span>Beban Tersembunyi</span>
+    </h1>
+
+    <p class="hero-sub">
+      Revenue tinggi tetapi profit rendah akibat diskon agresif
+    </p>
+
+    <p class="hero-name" style="margin-top: 10px;">
+      Rania Nurbaity - 23082010134
+    </p>
+  </header>
+
+  <main class="dashboard-grid">
+
+    <!-- KPI -->
+    <div class="card span-3">
+      <p class="kpi-label">Total Sales</p>
+      <h2 id="salesKPI" class="kpi-value">-</h2>
+    </div>
+
+    <div class="card span-3">
+      <p class="kpi-label">Total Profit</p>
+      <h2 id="profitKPI" class="kpi-value green">-</h2>
+    </div>
+
+    <div class="card span-3">
+      <p class="kpi-label">Total Transaksi</p>
+      <h2 id="ordersKPI" class="kpi-value blue">-</h2>
+    </div>
+
+    <div class="card span-3">
+      <p class="kpi-label">Avg Discount</p>
+      <h2 id="discountKPI" class="kpi-value yellow">-</h2>
+    </div>
+
+    <!-- TREND CHART -->
+   <div class="card span-12">
+      <p class="arc-label">02 · CONTEXT</p>
+      <h3>Sales & Profit Trend</h3>
+      <svg id="trendChart"></svg>
+
+      <p class="insight">
+        Sales terus meningkat setiap tahun, tetapi profit tumbuh lebih lambat.
+      </p>
+    </div>
+
+    <!-- CATEGORY -->
+    <div class="card span-6">
+      <p class="arc-label">03 · CONFLICT</p>
+      <h3>Furniture Unggul di Sales, Tapi Bukan di Profit</h3>
+      <svg id="categoryChart"></svg>
+      <p class="insight">Furniture bukan kategori terkecil, melainkan berada di kedua terbaik, jumlahsalesnya $754K, lebih besar dari Office Supplies. Perbandingan antara sales dan profit sangat jauh, menunjukkan bahwa penjualan Furniture tidak sebanding dengan keuntungannya.</p>
+    </div>
+
+    <div class="card span-6">
+      <p class="arc-label">03 · CONFLICT</p>
+      <h3>Furniture: Revenue Tinggi, Margin Hanya 2.6%</h3>
+      <svg id="profitCategoryChart"></svg>
+      <p class="insight">Technology menghasilkan $146K profit dari $839K sales. Furniture menghasilkan $19K dari $754K sales. Selisih margin mencapai 14.8%.Furniture terjual banyak tetapi hampir tidak menghasilkan apa-apa.</p>
+    </div>
+
+    <!-- SUB CATEGORY -->
+    <div class="card span-6">
+      <p class="arc-label">04 · CONFLICT - DETAIL</p>
+      <h3>Tables & Bookcases Merugi, Bukan Hanya Rendah</h3>
+      <svg id="subCategoryChart"></svg>
+      <p class="insight">Tables dan Bookcases bukan sekadar margin rendah, tetapi keduanya merugi. Setiap unit Tables yang terjual, perusahaan bukan mendapatkan untung, melainkan mengalami kerugian.</p>
+    </div>
+
+    <!-- REGION -->
+    <div class="card span-6">
+      <p class="arc-label">05 · ROOT CAUSE</p>
+      <h3>Central Region: Margin Paling Lemah di Antara Semua Region</h3>
+      <svg id="regionChart"></svg>
+      <p class="insight">Daerah West memiiki margin 15%, sedangkan Central hanya 7.9%. Dengan budget yang sama, investasi di West menghasilkan dua kali lipat keuntungan dibanding Central.</p>
+    </div>
+
+    <!-- SCATTER -->
+    <div class="card span-12">
+      <p class="arc-label">05 · ROOT CAUSE</p>
+      <h3>Profit Runtuh Saat Diskon Melewati 20%</h3>
+      <svg id="discountChart"></svg>
+      <p class="insight">Diskon di bawah 20% masih menghasilkan profit positif. Di atas itu, profit rata-rata langsung turun, bahkan menjadi negatif. Ini menunjukkan bahwa diskon berlebihan merupakan penyebab utama margin Furniture yang hancur.</p>
+    </div>
+
+   <!-- ROOT CAUSE SUMMARY -->
+    <div class="card span-12 insight-card">
+      <p class="arc-label">06 · ROOT CAUSE - SUMMARY</p>
+      <h2>Penyebab</h2>
+      <p class="insight">
+        Profit mulai menurun ketika discount meningkat, terutama pada
+        produk Furniture seperti Tables dan Bookcases.
+      </p>
+    </div>
+
+    <!-- INSIGHT + ACTION -->
+    <div class="card span-6 insight-card">
+      <p class="arc-label">07 · INSIGHT</p>
+      <h2>Furniture Punya Potensi — Tapi Strategi Diskon Menghancurkan Margin</h2>
+      <p class="insight">
+        Furniture sebenarnya cukup banyak peminat, terbukti dari salesnya yang mencapai $754K. 
+        Tapi keuntungan yang didapat tidak sebanding, karena diskon yang diberikan terlalu besar.
+        Banyak transaksi yang diskonnya ada di atas 20%, dan di situlah profit perusahaan ikut terpotong.
+      </p>
+    </div>
+
+    <div class="card span-6 insight-card">
+      <p class="arc-label">08 · ACTION</p>
+      <h2>Rekomendasi</h2>
+      <p class="insight">
+      <ul>
+        <li>Batasi diskon Furniture <strong>maksimal 20%</strong> karena jika lebih dari itu rata-rata rugi</li>
+        <li>Prioritaskan investasi di <strong>West (15%) & East (13.7%)</strong>. Dua daerah dengan margin tertinggi</li>
+        <li>Kembangkan promosi <strong>Copiers dan Phones</strong> dua sub-kategori dengan profit tertinggi, justru kurang ditonjolkan</li>
+      </ul>
+      </p>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
